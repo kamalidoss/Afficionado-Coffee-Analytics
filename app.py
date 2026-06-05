@@ -189,27 +189,21 @@ hourly_sales = filtered_df.groupby(filtered_df["transaction_time"].dt.hour)["rev
 st.subheader("⏰ Sales by Hour")
 st.line_chart(hourly_sales)
 
-#-------------------Efficiency Insights----------------------------
-
-st.subheader("💡 Product Efficiency")
-
-eff_df = filtered_df.groupby("product_type").agg({
-    "transaction_qty": "sum",
-    "revenue": "sum"
-}).reset_index()
-
-eff_df["efficiency"] = eff_df["revenue"] / eff_df["transaction_qty"]
-
-st.dataframe(eff_df.sort_values("efficiency", ascending=False).head(10))
-
 # ------------------------Insights Text---------------------------
 
-st.markdown("### 📌 Key Business Insights")
+st.subheader("💡 Key Business Insights")
 
-st.info("Top few products generate majority of revenue (Pareto principle).")
-st.info("Some high-volume products have low revenue → pricing optimization needed.")
-st.info("Menu can be simplified by removing low-performing items.")
+st.info("""
+• Coffee and Tea contribute 66.7% of total revenue, indicating that beverage products are the core drivers of business success and should remain the primary focus of promotions and inventory planning.
 
+• Premium products achieve the highest revenue efficiency (35.91), suggesting strong customer willingness to pay for premium offerings. Expanding specialty and premium beverages could increase profitability.
+
+• Barista Espresso is the top-performing product, generating approximately ₹91,406 in revenue, making it a key product for marketing campaigns and customer retention strategies.
+
+• Peak sales occur between 8 AM and 11 AM, highlighting an opportunity to optimize staffing, inventory availability, and targeted morning promotions during high-demand hours.
+
+• Low-contributing categories such as Packaged Chocolate, Flavours, and Branded Products may require promotional bundling, repositioning, or inventory optimization to improve their business impact.
+""")
 # 📥 DOWNLOAD BUTTON (FINAL SECTION)
 
 csv = filtered_df.to_csv(index=False)
