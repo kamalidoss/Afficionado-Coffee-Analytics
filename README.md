@@ -1,4 +1,4 @@
-# ☕ Afficionado Coffee Analytics using Python
+# ☕ Afficionado Coffee Analytics
 
 ## 📌 Project Overview
 
